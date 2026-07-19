@@ -1,0 +1,21 @@
+---
+# Purpose: bring the instance to the desired state by running the role under test.
+# Molecule calls this playbook with `molecule converge`.
+- name: Converge
+  hosts: localhost
+  connection: local
+  gather_facts: true # Disable if your role does not rely on facts
+  tasks:
+    - name: Apply role under test
+      ansible.builtin.include_role:
+        name: ../../../molecule_docker
+        tasks_from: create.yml
+
+- name: Install Python
+  hosts: all
+  gather_facts: false
+  become: false
+  tasks:
+    - name: Use raw to install Python
+      ansible.builtin.raw: |
+        apt-get update && apt-get install -y python3
