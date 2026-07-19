@@ -1,10 +1,12 @@
 ---
 - name: Stop and remove container
-  delegate_to: localhost
   community.docker.docker_container:
-    name: "{{ inventory_hostname }}"
+    name: "{{ item.name }}"
     state: absent
     auto_remove: true
+  loop: "{{ molecule_yml.platforms | default([]) }}"
+  loop_control:
+    label: "{{ item.name }}"
 
 - name: Remove dynamic inventory file
   ansible.builtin.file:
