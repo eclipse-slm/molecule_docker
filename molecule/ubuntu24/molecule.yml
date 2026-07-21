@@ -9,12 +9,26 @@ dependency:
     requirements-file: requirements.yml
 
 platforms:
-  - name: ubuntu24
+  - name: ubuntu24-1
     image: ubuntu:24.04
     command: sleep infinity
     environment:
       TEST_KEY: "test-value"
-    ports:
+    # ports:
+    networks:
+      - name: ubuntu-test-network
+        aliases:
+          - ubuntu24-1
+  - name: ubuntu24-2
+    image: ubuntu:24.04
+    command: sleep infinity
+    environment:
+      TEST_KEY: "test-value"
+    # ports:
+    networks:
+      - name: ubuntu-test-network
+        aliases:
+          - ubuntu24-2
 
 
 ansible:

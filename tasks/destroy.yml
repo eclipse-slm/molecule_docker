@@ -12,3 +12,8 @@
   ansible.builtin.file:
     path: "{{ molecule_ephemeral_directory }}/inventory/molecule_inventory.yml"
     state: absent
+
+- name: Remove Networks
+  ansible.builtin.include_tasks:
+    file: tasks/delete-network.yml
+  loop: "{{ molecule_yml.platforms | map(attribute='networks') | flatten(1) | unique(attribute='name') }}"

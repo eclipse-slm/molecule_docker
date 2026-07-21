@@ -1,12 +1,19 @@
 ---
+- name: Create networks
+  ansible.builtin.include_tasks:
+    file: tasks/create-network.yml
+  loop: "{{ molecule_yml.platforms | map(attribute='networks') | flatten(1) | unique(attribute='name') }}"
+
 - name: Create a container
   community.docker.docker_container:
     name: "{{ item.name }}"
+    hostname: "{{ item.name }}"
     image: "{{ item.image }}"
     state: started
     command: "{{ item.command | default(omit) }}"
     env: "{{ item.environment | default(omit) }}"
     ports: "{{ item.ports | default(omit) }}"
+    networks: "{{ item.networks | default(omit) }}"
     log_driver: json-file
   register: result
   loop: "{{ molecule_yml.platforms }}"
