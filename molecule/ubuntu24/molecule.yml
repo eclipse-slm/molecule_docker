@@ -15,6 +15,8 @@ platforms:
     environment:
       TEST_KEY: "test-value"
     # ports:
+    volumes:
+      - test-volume:/tmp/test-volume
     networks:
       - name: ubuntu-test-network
         aliases:
