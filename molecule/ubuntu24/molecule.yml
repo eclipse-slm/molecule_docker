@@ -24,6 +24,8 @@ platforms:
   - name: ubuntu24-2
     image: ubuntu:24.04
     command: sleep infinity
+    volumes:
+      - test-volume2:/tmp/test-volume
     environment:
       TEST_KEY: "test-value"
     # ports:
