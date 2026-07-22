@@ -16,6 +16,7 @@
     ports: "{{ item.ports | default(omit) }}"
     volumes: "{{ item.volumes | default(omit) }}"
     networks: "{{ item.networks | default({}) }}"
+    privileged: "{{ item.privileged | default(false) }}"
     keep_volumes: false
     log_driver: json-file
   register: result
