@@ -14,7 +14,8 @@
     command: "{{ item.command | default(omit) }}"
     env: "{{ item.environment | default(omit) }}"
     ports: "{{ item.ports | default(omit) }}"
-    networks: "{{ item.networks | default(omit) }}"
+    volumes: "{{ item.volumes | default(omit) }}"
+    networks: "{{ item.networks | default({}) }}"
     log_driver: json-file
   register: result
   loop: "{{ molecule_yml.platforms }}"
