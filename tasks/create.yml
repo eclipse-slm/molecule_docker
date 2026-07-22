@@ -18,6 +18,7 @@
     networks: "{{ item.networks | default({}) }}"
     user: "{{ item.user | default(omit) }}"
     privileged: "{{ item.privileged | default(false) }}"
+    tty: "{{ item.tty | default(false) }}"
     keep_volumes: false
     log_driver: json-file
   register: result
