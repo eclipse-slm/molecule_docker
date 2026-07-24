@@ -2,7 +2,7 @@
 - name: Create networks
   ansible.builtin.include_tasks:
     file: tasks/create-network.yml
-  loop: "{{ molecule_yml.platforms | map(attribute='networks') | flatten(1) | unique(attribute='name') }}"
+  loop: "{{ molecule_yml.platforms | map(attribute='networks') | flatten(1) | unique(attribute='name') | default([]) }}"
 
 - name: Create a container
   community.docker.docker_container:
@@ -15,7 +15,7 @@
     env: "{{ item.environment | default(omit) }}"
     ports: "{{ item.ports | default(omit) }}"
     volumes: "{{ item.volumes | default(omit) }}"
-    networks: "{{ item.networks | default({}) }}"
+    networks: "{{ item.networks | default(omit) }}"
     user: "{{ item.user | default(omit) }}"
     privileged: "{{ item.privileged | default(false) }}"
     tty: "{{ item.tty | default(false) }}"
