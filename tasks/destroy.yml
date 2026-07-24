@@ -16,7 +16,7 @@
 - name: Remove Networks
   ansible.builtin.include_tasks:
     file: tasks/delete-network.yml
-  loop: "{{ molecule_yml.platforms | map(attribute='networks') | flatten(1) | unique(attribute='name') }}"
+  loop: "{{ molecule_yml.platforms | map(attribute='networks') | flatten(1) | unique(attribute='name') | default([]) }}"
 
 - name: Remove Volumes
   when: volume_name[0] != "/" or volume_name[0] != "."
